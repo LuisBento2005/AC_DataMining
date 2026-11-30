@@ -6,7 +6,7 @@ From 22 tables of NHL history (1909–2009), we predict, **the day before a new 
 | Task | Question | Type | Notebook |
 |---|---|---|---|
 | (a) | Final regular-season ranking of the teams | regression → ranking | `notebooks/04a_*` |
-| (b) | Which teams change coach **during** the season | binary classification (imbalanced) | `notebooks/04b_*` |
+| (b) | Which teams change coach **during** the season | binary classification (imbalanced) | `notebooks/04b_modelling_coach.ipynb` |
 | (c) | Regular-season penalty minutes (PIM) of each player | regression (count) | `notebooks/04c_modelling_pim.ipynb` |
 
 The presentation (`slides/`) is also the report. This repository holds everything needed to reproduce its results.
@@ -18,7 +18,7 @@ The presentation (`slides/`) is also the report. This repository holds everythin
 | 1. Business Understanding | `00_business_understanding.ipynb` | requirements, end users, business goals G1–G4, data mining goals, success criteria and baselines |
 | 2. Data Understanding | `01_eda.ipynb`, `02_statistical_analysis.ipynb` | eras and drift, leakage checks, PCA, clustering, survival analysis, count models; figures in `docs/figures/du/` |
 | 3. Data Preparation | `03_data_preparation.ipynb` | integration, 6 data-quality dimensions, feature engineering, missing values, outliers, redundancy, transformations, sampling, imbalance, feature selection; datasets in `data/processed/` |
-| 4–5. Modelling and Evaluation | `04*_*.ipynb` | baselines, 6 algorithms, tuning, walk-forward evaluation, statistical tests, overfitting, model improvement, feature importance, white-box models; figures in `docs/figures/mod/` |
+| 4–5. Modelling and Evaluation | `04*_*.ipynb` | baselines, 6–7 algorithms, tuning, walk-forward evaluation, statistical tests, overfitting, model improvement, feature importance, white-box models; figures in `docs/figures/mod/` |
 
 Every feature of season *t* uses only information known before season *t*. All models are evaluated with a **walk-forward** scheme: for each test season *t* in 2000–2009 (2004 was not played), train on the seasons before *t* and predict *t*.
 
@@ -67,6 +67,7 @@ python src/load_db.py              # creates data/hockey.db, one table per CSV
 
 ```bash
 cd notebooks
+jupyter nbconvert --to notebook --execute --inplace 04b_modelling_coach.ipynb
 jupyter nbconvert --to notebook --execute --inplace 04c_modelling_pim.ipynb
 ```
 
