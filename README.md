@@ -5,7 +5,7 @@ From 22 tables of NHL history (1909–2009), we predict, **the day before a new 
 
 | Task | Question | Type | Notebook |
 |---|---|---|---|
-| (a) | Final regular-season ranking of the teams | regression → ranking | `notebooks/04a_*` |
+| (a) | Final regular-season ranking of the teams | regression → ranking | `notebooks/04a_modelling_ranking.ipynb` |
 | (b) | Which teams change coach **during** the season | binary classification (imbalanced) | `notebooks/04b_modelling_coach.ipynb` |
 | (c) | Regular-season penalty minutes (PIM) of each player | regression (count) | `notebooks/04c_modelling_pim.ipynb` |
 
@@ -61,12 +61,14 @@ python src/load_db.py              # creates data/hockey.db, one table per CSV
 | 2 | `01_eda` | `hockey.db`, `sql/` | `docs/figures/du/` |
 | 3 | `02_statistical_analysis` | `hockey.db`, `sql/` | `docs/figures/du/` |
 | 4 | `03_data_preparation` | `hockey.db`, `sql/` | `data/processed/`, `docs/figures/du/` |
-| 5 | `04*` modelling notebooks | `data/processed/` | `docs/figures/mod/` |
+| 5 | `04a_modelling_ranking` | `data/processed/`; `hockey.db` and `sql/` for the 2010 prediction | `docs/figures/mod/moda*` |
+| 6 | `04b_modelling_coach`, `04c_modelling_pim` | `data/processed/` | `docs/figures/mod/modb*`, `mod*` |
 
-`data/processed/` is already in the repository, so the modelling notebooks can be run directly after step 1. Each notebook can be run with *Run All* in Jupyter / VS Code, or from the command line:
+`data/processed/` is already in the repository, so `04b` and `04c` can be run directly after step 1 (`04a` also needs the database of step 2 for its 2010 prediction). Each notebook can be run with *Run All* in Jupyter / VS Code, or from the command line:
 
 ```bash
 cd notebooks
+jupyter nbconvert --to notebook --execute --inplace 04a_modelling_ranking.ipynb
 jupyter nbconvert --to notebook --execute --inplace 04b_modelling_coach.ipynb
 jupyter nbconvert --to notebook --execute --inplace 04c_modelling_pim.ipynb
 ```
