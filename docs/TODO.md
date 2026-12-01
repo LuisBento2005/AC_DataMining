@@ -31,12 +31,12 @@ Status on 1 Dec: the test files are committed (branch `Features`, commit `87da60
 
 ## Project management
 
-- [ ] **Plan (Gantt, planned vs actual).** The planned weeks are already in the first version of `GUIDE.md` (commit `74088d1`, 6 Oct): week 1 = 6–12 Oct, week 8 = 24–30 Nov. The actual dates can be taken from the git history. Add the reason for each deviation, mainly the pause with almost no commits between 14 Oct and 2 Nov, and data preparation taking about twice the planned time.
-- [ ] **Task board (PM tool).** GitHub Projects or Trello: each task with an owner, a deadline and a link to its commit/PR. Rubric: "detailed task sharing, supported by appropriate management tool".
-- [ ] **Who did what.** One line per member.
-- [ ] **Meeting log with the professor (client).** Date and decision of each meeting, e.g. task (b) = coach change *during* the season, task (c) announced on ~13 Nov. Needed for "analysis of requirements **with the end user**". (`docs/meetings.md` existed once but was deleted on 8 Nov.)
-- [ ] **Phase reflections (methodology).** A short reflection at the end of each CRISP-DM phase (decisions, what changed, what we would redo). Only `docs/Business Understanding.md` exists. Rubric: "followed carefully, reflecting on the documentation produced".
-- [ ] **Collaboration tools.** Write down the communication tool we used (Discord / WhatsApp) and the role of each tool (chat, code, data, documents).
+- [x] **Plan (Gantt, planned vs actual).** Done on 1 Dec: `docs/ideal_plan.md` + Gantt in the last annex slide (actual = first to last commit of each phase). The planned weeks are already in the first version of `GUIDE.md` (commit `74088d1`, 6 Oct): week 1 = 6–12 Oct, week 8 = 24–30 Nov. The actual dates can be taken from the git history. Add the reason for each deviation, mainly the pause with almost no commits between 14 Oct and 2 Nov, and data preparation taking about twice the planned time.
+- [ ] ~~**Task board (PM tool).**~~ Decided not to do it (1 Dec). GitHub Projects or Trello: each task with an owner, a deadline and a link to its commit/PR. Rubric: "detailed task sharing, supported by appropriate management tool".
+- [x] **Who did what.** Done on 1 Dec: `docs/ideal_plan.md` and slide 14.
+- [ ] ~~**Meeting log with the professor (client).**~~ Decided not to do it (1 Dec). Date and decision of each meeting, e.g. task (b) = coach change *during* the season, task (c) announced on ~13 Nov. Needed for "analysis of requirements **with the end user**". (`docs/meetings.md` existed once but was deleted on 8 Nov.)
+- [x] **Phase reflections (methodology).** Done on 1 Dec: `docs/reflexoes.md`. A short reflection at the end of each CRISP-DM phase (decisions, what changed, what we would redo). Only `docs/Business Understanding.md` exists. Rubric: "followed carefully, reflecting on the documentation produced".
+- [x] **Collaboration tools.** Done on 1 Dec: WhatsApp + GitHub, on slide 14 and in `docs/ideal_plan.md`. Write down the communication tool we used (Discord / WhatsApp) and the role of each tool (chat, code, data, documents).
 
 ## Tools
 
