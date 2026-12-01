@@ -4,29 +4,17 @@ Last review: 1 Dec 2026, against the grading rubric.
 
 ## Test season 2010 (deadline 6 Dec, extended)
 
-The teacher released `data/hockey_test_season/`: the 2010 season without targets. The delivery needs **one extra slide with our 2010 predictions for all three tasks**. Forecasts are made the day before the first game of 2010. Task (a) is done (04a §11); (b) and (c) are missing.
+The teachers released `data/hockey_test_season/`: the 2010 season without targets. The delivery (slides + code, 6 Dec) needs **one extra slide with our 2010 predictions for all three questions**; for task (c) only the players who start 2010 with PHI. Forecasts are made the day before the first game of 2010. Feedback on 9 Dec.
 
-- [ ] **Load it reproducibly** in 04b and 04c (04a §11.1 already loads the test Teams, Coaches and Master into a copy of the database). Include the test `Master.csv`: Guy Boucher (TBL) exists only there, so his age and former-player features need it.
-- [ ] **(b) 2010 prediction (missing):** risk ranking / 8-team watchlist for the 30 teams, with the coach features of the **2010 starting coach**. 6 teams start with a coach hired in the summer (the "honeymoon" effect of DU) and 3 coaches have no history (the rookie-coach case):
-
-  | Team | Real 2010 coach | NHL coaching history |
-  |---|---|---|
-  | CBS | Scott Arniel | none |
-  | TBL | Guy Boucher | none |
-  | NJD | John MacLean | none |
-  | ATL | Craig Ramsay | 49 games, last in 2000 |
-  | EDM | Tom Renney | 428 games, last in 2008 |
-  | PHO | Dave Tippett | 492 games, last in 2008 |
-
-- [ ] **(c) 2010 PIM predictions (missing) for the 28 players who start 2010 with PHI:**
-  - 5 have no NHL history: cold start.
-  - 1 last played before 2009: a gap season.
-  - 3 are goalies, but the task (c) model is trained on skaters only (03 §3.6). Decide how to predict them (e.g. a simple goalie baseline) and say so on the slide.
-- [ ] Check that each 2010 feature uses only what the test files give (no stints, games or results of 2010).
+- [x] **(a)** 04a §11 (Luís): standings with the real 2010 starting coaches.
+- [x] **(b)** Done on 1 Dec: 04b §14. Same 2010 rows as 04a §11.1 (rebuilds the stored 2009 rows exactly); the final model (0.5 kNN + 0.5 Logistic) is refitted on 1982–2009 by a one-step function that reproduces the 2009 predictions of §10 exactly. Watchlist: OTT, TBL, FLO, NYR, NYI, COL, MTL, TOR; figure `modb10_watchlist_2010.png`.
+- [x] **(c)** Done on 1 Dec: 04c §14 (table + `mod10_pim_2010_phi.png`). Rows built with `sql/player_pim.sql` on a copy of the database (rebuilds 2009 exactly; features unchanged when the 2010 placeholder stats change). 4 rookies, Zherdev returning, 3 goalies with the B1 baseline.
+- [x] **2010 slide:** slide 14 of `slides/G76_presentation_v2.pptx` (now 41 slides: 40 + the extra slide). Annex 25 text updated (real 2010 coaches).
+- [ ] Claude Slides artifact: still without slide 14 (2010) and the PM slides.
 
 ## Tools
 
-- [ ] **R in the README:** how to run it (`Rscript r/task_b_logit.R`, packages `jsonlite` and `logistf`).
+- [x] **R in the README:** section 4 of the README (3 scripts); `r/task_a_lasso.R` and `r/task_c_count_models.R` still to commit and to run once (R is not installed on this laptop).
 - [ ] **Data profiling tool** (rubric "other tools"), e.g. ydata-profiling. It does not install in the project environment (it needs pandas < 3), so it would need a separate environment, e.g. `uv run --python 3.13`.
 
 ## Notebook rework
@@ -39,4 +27,4 @@ The teacher released `data/hockey_test_season/`: the 2010 season without targets
 
 ## Reproducibility
 
-- [ ] **Re-run all notebooks** once in the same environment before submission. The README says Python 3.13 and the local `.venv` is 3.13.9, but 04b was run on Windows with Python 3.14.
+- [ ] **Re-run all notebooks** once in the same environment before submission. The README says Python 3.13 and the local `.venv` is 3.13.9, but 04b was run on Windows with Python 3.14. Checked on 1 Dec: re-running 04b in the `.venv` reproduces every number except HistGB (and what depends on it: Friedman, ranks, the 4-model ensemble); the final model (kNN + Logistic) is identical. The 04b outputs were therefore kept and only §14 was added from the new run (same as 04a).

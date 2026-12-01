@@ -31,6 +31,7 @@ data/processed/       datasets produced by 03_data_preparation (inputs of the mo
 sql/                  SQL queries used to explore and build the features (CTEs, window functions)
 src/load_db.py        builds data/hockey.db from the CSVs
 notebooks/            one notebook per CRISP-DM phase (see above)
+r/                    second analytics tool: R scripts that check and extend the Python models, and their outputs
 docs/figures/         figures used in the notebooks and the slides (du = understanding/preparation, mod = modelling)
 slides/               presentation / report
 GUIDE.md              project guide: each step and the rubric line it covers
@@ -74,6 +75,23 @@ jupyter nbconvert --to notebook --execute --inplace 04c_modelling_pim.ipynb
 ```
 
 The slowest notebooks are `03_data_preparation` and `04c_modelling_pim` (about 10–15 minutes each on a laptop: walk-forward loops, parameter search and learning curves). The others run in a few minutes or less. Random seeds are fixed, so the results are reproducible; only the reported training times change from run to run.
+
+**4. R scripts** (second analytics tool; R 4.x). They read `data/processed/`, so they only need step 1 of the Python part (or nothing, since `data/processed/` is in the repository). Install the packages once, then run each script **from the repository root**:
+
+```bash
+Rscript -e 'install.packages(c("jsonlite", "logistf", "MASS", "glmnet"), repos = "https://cloud.r-project.org")'
+Rscript r/task_a_lasso.R
+Rscript r/task_b_logit.R
+Rscript r/task_c_count_models.R
+```
+
+| Script | Task | What it does | Writes |
+|---|---|---|---|
+| `task_a_lasso.R` | (a) | Rebuilds the final model of `04a` (tuned Lasso, walk-forward 2000–2009) with `glmnet`, and fits OLS on all features for confidence intervals | `task_a_lasso_walk_forward.csv`, `task_a_lasso_coefficients.csv` |
+| `task_b_logit.R` | (b) | Same logistic regression as `04b` §12, plus a Firth (penalized) logit with `logistf`, which handles the perfect separation of `is_second_season` and `is_expansion_team` | `task_b_logit_odds_ratios.csv` |
+| `task_c_count_models.R` | (c) | Poisson, quasi-Poisson and negative binomial GLMs (`MASS::glm.nb`) in the walk-forward of `04c`: overdispersion test and comparison on the test seasons | `task_c_count_models_scores.csv`, `task_c_count_models_by_season.csv`, `task_c_count_models_coefficients.csv` |
+
+Each script prints its results and, as a comment, the values it must reproduce from the notebooks, so the two tools can be compared line by line.
 
 ## Team
 
