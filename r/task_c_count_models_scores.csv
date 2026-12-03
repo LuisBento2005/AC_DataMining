@@ -1,0 +1,7 @@
+"setup","model","deviance","MAE"
+"A: all seasons","B1",28.1506117722401,19.8033139387807
+"A: all seasons","Poisson",18.2113338423176,18.9798171929195
+"A: all seasons","NB",18.6356865424429,19.3647116365863
+"B: history filled, window 10","B1",28.1506117722401,19.8033139387807
+"B: history filled, window 10","Poisson",18.2627459712924,18.7333226425475
+"B: history filled, window 10","NB",18.5782423078858,19.0999832770973

@@ -30,9 +30,11 @@ data/hockey.db        SQLite database built from the CSVs (generated, not in git
 data/processed/       datasets produced by 03_data_preparation (inputs of the modelling notebooks)
 sql/                  SQL queries used to explore and build the features (CTEs, window functions)
 src/load_db.py        builds data/hockey.db from the CSVs
+src/profile_data.py   automatic data profiling reports (ydata-profiling)
 notebooks/            one notebook per CRISP-DM phase (see above)
 r/                    second analytics tool: R scripts that check and extend the Python models, and their outputs
 docs/figures/         figures used in the notebooks and the slides (du = understanding/preparation, mod = modelling)
+docs/profiling/       HTML data profiling reports of the raw tables and the final datasets
 slides/               presentation / report
 GUIDE.md              project guide: each step and the rubric line it covers
 requirements.txt      exact package versions
@@ -91,7 +93,17 @@ Rscript r/task_c_count_models.R
 | `task_b_logit.R` | (b) | Same logistic regression as `04b` §12, plus a Firth (penalized) logit with `logistf`, which handles the perfect separation of `is_second_season` and `is_expansion_team` | `task_b_logit_odds_ratios.csv` |
 | `task_c_count_models.R` | (c) | Poisson, quasi-Poisson and negative binomial GLMs (`MASS::glm.nb`) in the walk-forward of `04c`: overdispersion test and comparison on the test seasons | `task_c_count_models_scores.csv`, `task_c_count_models_by_season.csv`, `task_c_count_models_coefficients.csv` |
 
-Each script prints its results and, as a comment, the values it must reproduce from the notebooks, so the two tools can be compared line by line.
+Each script prints its results and, as a comment, the values it must reproduce from the notebooks, so the two tools can be compared line by line. Last run (R 4.5.3): all three scripts reproduce the notebook values (e.g. Lasso ρ 0.602 and RMSE 11.54 points; Poisson deviance 18.21).
+
+**5. Data profiling** (third tool, `ydata-profiling`). It needs pandas < 3, so it runs in its own environment, not in `.venv`:
+
+```bash
+python3.12 -m venv .venv-profiling
+.venv-profiling/bin/pip install ydata-profiling "pandas<3" "setuptools<81"
+.venv-profiling/bin/python src/profile_data.py      # from the repository root, about 1 minute
+```
+
+It writes one HTML report per table to `docs/profiling/`: the raw `Teams`, `Coaches`, `Scoring` and `Master` (seasons 1982–2009) and the two final datasets of `03`. It is an independent check of the manual DU/DP work and agrees with it: no duplicate rows, `lgID` and `stint` constant (NHL only, one row per team-season), and only structural missing values in the final datasets (rookie coaches 12.5%, expansion teams, players without a previous season 19.6%), which `04a`–`04c` impute inside each training fold.
 
 ## Team
 
