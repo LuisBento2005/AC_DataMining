@@ -9,7 +9,7 @@ From 22 tables of NHL history (1909–2009), we predict, **the day before a new 
 | (b) | Which teams change coach **during** the season | binary classification (imbalanced) | `notebooks/04b_modelling_coach.ipynb` |
 | (c) | Regular-season penalty minutes (PIM) of each player | regression (count) | `notebooks/04c_modelling_pim.ipynb` |
 
-The presentation (`slides/`) is also the report. This repository holds everything needed to reproduce its results.
+The presentation (`slides/G76_presentation.pptx`) is also the report. This repository holds everything needed to reproduce its results. The forecasts for the test season (2010) are on slide 14: the standings (a), the coach-change risk (b) and the PIM of the players who start 2010 with Philadelphia (c).
 
 ## Methodology: CRISP-DM, one notebook per phase
 
@@ -26,6 +26,7 @@ Every feature of season *t* uses only information known before season *t*. All m
 
 ```
 data/                 the 22 original CSV tables (never modified)
+data/hockey_test_season/  the 2010 test season released on Moodle (no targets), used for the forecasts of slide 14
 data/hockey.db        SQLite database built from the CSVs (generated, not in git)
 data/processed/       datasets produced by 03_data_preparation (inputs of the modelling notebooks)
 sql/                  SQL queries used to explore and build the features (CTEs, window functions)
@@ -35,7 +36,9 @@ notebooks/            one notebook per CRISP-DM phase (see above)
 r/                    second analytics tool: R scripts that check and extend the Python models, and their outputs
 docs/figures/         figures used in the notebooks and the slides (du = understanding/preparation, mod = modelling)
 docs/profiling/       HTML data profiling reports of the raw tables and the final datasets
-slides/               presentation / report
+docs/ideal_plan.md    work plan and roles (project management)
+docs/reflexoes.md     reflections at the end of each CRISP-DM phase
+slides/G76_presentation.pptx   presentation / report (40 slides: 16 for the talk, 24 annexes)
 GUIDE.md              project guide: each step and the rubric line it covers
 requirements.txt      exact package versions
 ```
@@ -76,7 +79,7 @@ jupyter nbconvert --to notebook --execute --inplace 04b_modelling_coach.ipynb
 jupyter nbconvert --to notebook --execute --inplace 04c_modelling_pim.ipynb
 ```
 
-The slowest notebooks are `03_data_preparation` and `04c_modelling_pim` (about 10–15 minutes each on a laptop: walk-forward loops, parameter search and learning curves). The others run in a few minutes or less. Random seeds are fixed, so the results are reproducible; only the reported training times change from run to run.
+The slowest notebooks are `03_data_preparation` and `04c_modelling_pim` (about 10–15 minutes each on a laptop: walk-forward loops, parameter search and learning curves). The others run in a few minutes or less. Random seeds are fixed, so the results are reproducible; the reported training times change from run to run. With the versions of `requirements.txt`, `00`–`03` reproduce their numbers (one KNN-imputed value in `03` differs in the 4th decimal), and `04c` was run in this environment. `04a` and `04b` were run by other members of the group in their own environments (`04a` with Python 3.14), so re-running them reproduces every number except those of the tree-based models, which differ slightly with the library version: decision tree, random forest and HistGradientBoosting in `04a`, HistGradientBoosting in `04b`. Their saved outputs are the ones reported in the slides. All notebooks were run end to end without errors on 3 Dec 2026.
 
 **4. R scripts** (second analytics tool; R 4.x). They read `data/processed/`, so they only need step 1 of the Python part (or nothing, since `data/processed/` is in the repository). Install the packages once, then run each script **from the repository root**:
 
