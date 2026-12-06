@@ -38,8 +38,7 @@ docs/figures/         figures used in the notebooks and the slides (du = underst
 docs/profiling/       HTML data profiling reports of the raw tables and the final datasets
 docs/ideal_plan.md    work plan and roles (project management)
 docs/reflexoes.md     reflections at the end of each CRISP-DM phase
-slides/G76_presentation_final.pptx      presentation / report (32 slides: 16 for the talk, 16 annexes)
-slides/G76_presentation_first_run.pptx  earlier 40-slide version, kept for reference
+slides/G76_presentation_final.pptx   presentation / report (32 slides: 16 for the talk, 16 annexes)
 GUIDE.md              project guide: each step and the rubric line it covers
 requirements.txt      exact package versions
 ```
