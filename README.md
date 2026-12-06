@@ -9,7 +9,7 @@ From 22 tables of NHL history (1909–2009), we predict, **the day before a new 
 | (b) | Which teams change coach **during** the season | binary classification (imbalanced) | `notebooks/04b_modelling_coach.ipynb` |
 | (c) | Regular-season penalty minutes (PIM) of each player | regression (count) | `notebooks/04c_modelling_pim.ipynb` |
 
-The presentation (`slides/G76_presentation.pptx`) is also the report. This repository holds everything needed to reproduce its results. The forecasts for the test season (2010) are on slide 14: the standings (a), the coach-change risk (b) and the PIM of the players who start 2010 with Philadelphia (c).
+The presentation (`slides/G76_presentation_final.pptx`) is also the report. This repository holds everything needed to reproduce its results. The forecasts for the test season (2010) are on slide 14: the standings (a), the coach-change risk (b) and the PIM of the players who start 2010 with Philadelphia (c).
 
 ## Methodology: CRISP-DM, one notebook per phase
 
@@ -38,7 +38,8 @@ docs/figures/         figures used in the notebooks and the slides (du = underst
 docs/profiling/       HTML data profiling reports of the raw tables and the final datasets
 docs/ideal_plan.md    work plan and roles (project management)
 docs/reflexoes.md     reflections at the end of each CRISP-DM phase
-slides/G76_presentation.pptx   presentation / report (40 slides: 16 for the talk, 24 annexes)
+slides/G76_presentation_final.pptx      presentation / report (32 slides: 16 for the talk, 16 annexes)
+slides/G76_presentation_first_run.pptx  earlier 40-slide version, kept for reference
 GUIDE.md              project guide: each step and the rubric line it covers
 requirements.txt      exact package versions
 ```
